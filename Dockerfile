@@ -17,14 +17,21 @@ RUN curl https://sh.rustup.rs -sSf | bash -s -- -y
 ENV PATH="/root/.cargo/bin:${PATH}"
 WORKDIR /root
 
-RUN git clone https://github.com/davidlattimore/wild.git && echo Yay2
-WORKDIR /root/wild
+RUN echo
+RUN git clone https://github.com/mati865/wild-proxy.git -b wip && echo Yay2
+WORKDIR /root/wild-proxy
 RUN git rev-parse --short HEAD
 RUN cargo b -r
-RUN cp target/release/wild /usr/sbin/ld
-RUN cp target/release/wild /usr/sbin/wild
-RUN ld --version
+RUN cp target/release/wild-proxy /usr/local/bin/
+RUN ln -s wild-proxy /usr/local/bin/cc
+RUN ln -s wild-proxy /usr/local/bin/c++
+RUN cc --version
 COPY .bash_history /root/.bash_history
+
+RUN echo 'CC=/usr/local/bin/cc' >> /etc/portage/make.conf
+RUN echo 'CXX=/usr/local/bin/c++' >> /etc/portage/make.conf
+# Retain .comment section, so we can easily verify what linked what
+RUN echo 'FEATURES="nostrip"' >> /etc/portage/make.conf
 
 # emerge world - ~300 packages
 # emerge gnome - ~400 packages
