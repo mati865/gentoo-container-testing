@@ -4,6 +4,7 @@ RUN emerge-webrsync
 # binary large packages + essential dependencies
 RUN echo 'USE="-gdk-pixbuf -sysprof fontconfig webp minizip harfbuzz"' >> /etc/portage/make.conf
 
+# Disable multilib because Wild doesn't support 32-bit
 RUN mkdir -p /var/db/repos/local/{metadata,profiles/default/linux/amd64/23.0/no-multilib/gnome/systemd}
 RUN echo 'gentoo:default/linux/amd64/23.0/desktop/gnome/systemd' > /var/db/repos/local/profiles/default/linux/amd64/23.0/no-multilib/gnome/systemd/parent
 RUN echo 'gentoo:default/linux/amd64/23.0/no-multilib' >> /var/db/repos/local/profiles/default/linux/amd64/23.0/no-multilib/gnome/systemd/parent
